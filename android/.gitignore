@@ -1,0 +1,18 @@
+# OS & Editor
+.DS_Store
+.idea/
+*.iml
+
+# Gradle / Android
+/.gradle/
+/.kotlin/
+/.cxx/
+/local.properties
+/build/
+/app/build/
+/captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.hprof

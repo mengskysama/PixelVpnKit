@@ -1,0 +1,112 @@
+name: Android CI and Release
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+      apk_name: ${{ steps.sign.outputs.apk_name }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Record source commit
+        id: source
+        run: printf 'commit=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle.kts
+            android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Test, lint, and build Release APK
+        working-directory: android
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
+
+      - name: Sign and verify Release APK
+        id: sign
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          PIXELVPNKIT_KEYSTORE_BASE64: ${{ secrets.PIXELVPNKIT_KEYSTORE_BASE64 }}
+          PIXELVPNKIT_KEYSTORE_PASSWORD: ${{ secrets.PIXELVPNKIT_KEYSTORE_PASSWORD }}
+        run: |
+          : "${PIXELVPNKIT_KEYSTORE_BASE64:?Set the PIXELVPNKIT_KEYSTORE_BASE64 repository secret}"
+          : "${PIXELVPNKIT_KEYSTORE_PASSWORD:?Set the PIXELVPNKIT_KEYSTORE_PASSWORD repository secret}"
+          umask 077
+          export PIXELVPNKIT_KEYSTORE="$RUNNER_TEMP/pixelvpnkit-release.p12"
+          trap 'rm -f -- "$PIXELVPNKIT_KEYSTORE"' EXIT
+          printf '%s' "$PIXELVPNKIT_KEYSTORE_BASE64" | base64 --decode > "$PIXELVPNKIT_KEYSTORE"
+          unset PIXELVPNKIT_KEYSTORE_BASE64
+          apk_dir=android/app/build/outputs/apk/release
+          apk_path=$(bash android/sign-release.sh "$apk_dir/app-release-unsigned.apk")
+          apk_name=${apk_path##*/}
+          if [[ "$GITHUB_REF_TYPE" == tag && "$apk_name" != "PixelVpnKit-$GITHUB_REF_NAME.apk" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match APK $apk_name" >&2
+            exit 1
+          fi
+          printf 'apk_path=%s\napk_name=%s\n' "$apk_path" "$apk_name" >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed Release APK
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: android-release-apk
+          path: ${{ steps.sign.outputs.apk_path }}
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: build
+    concurrency:
+      group: publish-${{ github.ref }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: android-release-apk
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_COMMIT: ${{ needs.build.outputs.commit }}
+          APK_NAME: ${{ needs.build.outputs.apk_name }}
+        run: |
+          tag_commit=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          if [[ "$tag_commit" != "$RELEASE_COMMIT" ]]; then
+            echo "Tag $RELEASE_TAG moved during the build" >&2
+            exit 1
+          fi
+          if gh release view "$RELEASE_TAG" --json tagName > /dev/null; then
+            gh release upload "$RELEASE_TAG" "$APK_NAME" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$APK_NAME" \
+              --verify-tag \
+              --title "PixelVpnKit $RELEASE_TAG" \
+              --generate-notes
+          fi

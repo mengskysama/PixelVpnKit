@@ -1,0 +1,9 @@
+<resources>
+    <color name="pvk_primary">#1B5E20</color>
+    <color name="pvk_on_primary">#FFFFFF</color>
+    <color name="pvk_surface">#F6F8F6</color>
+    <color name="pvk_launcher_background">#E6F4EA</color>
+    <color name="pvk_ok">#2E7D32</color>
+    <color name="pvk_warn">#EF6C00</color>
+    <color name="pvk_err">#C62828</color>
+</resources>

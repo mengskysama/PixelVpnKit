@@ -1,0 +1,145 @@
+<resources>
+    <string name="app_name">PixelVpnKit</string>
+    <string name="btn_project_homepage">Project homepage</string>
+    <string name="project_homepage_url" translatable="false">https://github.com/mengskysama/PixelVpnKit</string>
+    <string name="err_project_homepage_unavailable">No browser is available to open the project homepage.</string>
+
+    <!-- Status Card -->
+    <string name="status_waiting_start">Waiting to start…</string>
+    <string name="btn_start_service">Start Service</string>
+    <string name="btn_stop_service">Stop Service</string>
+    <string name="btn_probe_now">Refresh</string>
+    <string name="status_line_socks5">SOCKS5 : %1$s</string>
+    <string name="status_line_vpn">VPN    : iface=%1$s ips=%2$s</string>
+    <string name="status_line_exit">Exit   : %1$s (%2$s/%3$s)</string>
+    <string name="status_tcp_latency">TCP latency=%1$dms</string>
+    <string name="status_line_mode">ADB    : %1$s | recoveries=%2$d</string>
+    <string name="status_line_handshake">HTTP   : handshakes=%1$d TCP=%2$d</string>
+    <string name="status_line_sessions">Session: TCP=%1$d UDP=%2$d total=%3$d gateRej=%4$d</string>
+    <string name="status_line_battery">Battery: %1$d%% | %2$.1f°C | %3$s</string>
+    <string name="battery_power_connected">Power connected</string>
+    <string name="battery_charging">Charging</string>
+    <string name="battery_not_charging">Not charging</string>
+    <string name="status_line_error">Error  : %1$s</string>
+
+    <!-- Wireless ADB Card -->
+    <string name="card_wifi_adb">Wireless ADB</string>
+    <string name="hint_wifi_adb">Re-enable Wireless debugging after restarting your phone.</string>
+    <string name="btn_pair">Pair</string>
+    <string name="btn_repair">Re-pair</string>
+    <string name="btn_paired">Paired</string>
+    <string name="btn_test_connection">Test Connection</string>
+    <string name="wifi_adb_connected">Connected</string>
+    <string name="wifi_adb_unpaired">Unpaired</string>
+    <string name="wifi_adb_unpaired_hint">Unpaired (enable Wireless debugging)</string>
+    <string name="wifi_adb_paired">Paired</string>
+    <string name="wifi_adb_paired_hint">Paired (enable Wireless debugging)</string>
+    <string name="wifi_adb_not_on_wifi">Not on Wi-Fi (limited)</string>
+    <string name="warn_not_on_wifi_adb_limited">Not on Wi-Fi: Wireless ADB features are limited (available when connected to Wi-Fi).</string>
+    <string name="err_wifi_required_for_adb">Not on Wi-Fi: Wireless ADB is unavailable</string>
+
+    <!-- VPN Keepalive Card -->
+    <string name="card_vpn_keepalive">VPN Keepalive</string>
+    <string name="switch_vpn_auto_reconnect">VPN Auto-Reconnect</string>
+    <string name="hint_keepalive_paused_not_on_wifi">Not on Wi-Fi: Wireless ADB auto-reconnect is paused.</string>
+    <string name="switch_app_layer_probe">Enable application-layer probe</string>
+    <string name="btn_disconnect_vpn">Disconnect VPN</string>
+    <string name="btn_reconnect_vpn">Reconnect VPN</string>
+
+    <!-- Upstream Proxy Card -->
+    <string name="card_handshake_split">Upstream Proxy</string>
+    <string name="section_handshake_split">Handshake Split</string>
+    <string name="switch_system_global_proxy">Set System Global Proxy</string>
+    <string name="hint_handshake_requires_adb">Pair Wireless ADB to change the system global proxy.</string>
+    <string name="hint_handshake_not_on_wifi">Connect to Wi-Fi to change the system global proxy.</string>
+    <string name="hint_handshake_global_proxy_warning">Turn on to route HTTP proxy traffic to PixelVpnKit. Turn off to remove that system proxy. Only matching VPN handshake and authentication domains use the upstream.</string>
+    <string name="rb_handshake_builtin">Built-in</string>
+    <string name="rb_handshake_socks5">SOCKS5</string>
+    <string name="btn_refresh_regions">Refresh</string>
+    <string name="toast_regions_updated">Loaded %1$d regions</string>
+    <string name="toast_regions_failed">Failed to fetch regions: %1$s</string>
+    <string name="hint_handshake_host">Upstream Host / IP</string>
+    <string name="hint_handshake_port">Port</string>
+    <string name="hint_handshake_user">Username (optional)</string>
+    <string name="hint_handshake_pass">Password (optional)</string>
+    <string name="btn_save_handshake">Save Split Config</string>
+    <string name="btn_test_handshake">Test Upstream</string>
+    <string name="toast_handshake_need_host">Enter upstream host and port first</string>
+    <string name="toast_handshake_saved">Handshake split config saved</string>
+    <string name="toast_system_global_proxy_failed">Could not confirm the system proxy change. Check Wireless ADB and try again.</string>
+    <string name="toast_handshake_test_ok">Upstream connected</string>
+    <string name="toast_handshake_test_fail">Upstream test failed: %1$s</string>
+
+    <!-- SOCKS5 Card -->
+    <string name="card_socks5">SOCKS5 Proxy Settings</string>
+    <string name="hint_socks_port">SOCKS5 Listen Port (default 10808)</string>
+    <string name="switch_strict_vpn_binding">Strict VPN Outbound Binding (Anti-Leak)</string>
+    <string name="switch_auth_enabled">Enable Username / Password Auth (Recommended)</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_save_config">Save &amp; Apply Settings</string>
+
+    <!-- Advanced Settings Card -->
+    <string name="card_advanced">Advanced Settings</string>
+    <string name="switch_wake_lock">Keep CPU WakeLock + Low-Latency Wi-Fi Lock</string>
+    <string name="btn_battery_opt">Ignore Battery Optimizations</string>
+
+    <!-- Logs Card -->
+    <string name="card_logs">Logs</string>
+    <string name="btn_clear_logs">Clear</string>
+    <string name="logs_empty">(No logs yet)</string>
+
+    <!-- Toasts -->
+    <string name="toast_strict_vpn_on">Strict VPN anti-leak binding enabled</string>
+    <string name="toast_strict_vpn_off">Strict VPN anti-leak binding disabled</string>
+    <string name="toast_wakelock_on">WakeLock enabled and saved</string>
+    <string name="toast_wakelock_off">WakeLock disabled and saved</string>
+    <string name="toast_start_service_first">Please start the service first</string>
+    <string name="toast_probe_triggered">Refresh triggered</string>
+    <string name="toast_pair_notif_posted">Pairing notification posted! Open Wireless debugging -> Pair with pairing code, then reply with the 6-digit code in the notification.</string>
+    <string name="toast_wifi_adb_ok">Wireless ADB connected</string>
+    <string name="toast_wifi_adb_fail">Connection failed: %1$s</string>
+    <string name="toast_keepalive_enabled">VPN auto-keepalive enabled</string>
+    <string name="toast_keepalive_disabled">VPN auto-keepalive disabled</string>
+    <string name="toast_app_probe_on">Application-layer probe enabled</string>
+    <string name="toast_app_probe_off">Application-layer probe disabled (VPN interface state only)</string>
+    <string name="toast_disable_keepalive_before_disconnect">Disable keepalive before disconnecting VPN</string>
+    <string name="toast_disable_keepalive_before_reconnect">Disable keepalive before reconnecting VPN</string>
+    <string name="toast_disconnecting_vpn">Disconnecting VPN…</string>
+    <string name="toast_disconnected_vpn">VPN disconnect executed</string>
+    <string name="toast_disconnect_failed">Disconnect failed: check current work mode</string>
+    <string name="toast_reconnecting_vpn">Reconnecting VPN…</string>
+    <string name="toast_reconnected_vpn">VPN reconnect triggered</string>
+    <string name="toast_reconnect_failed">Reconnect failed: check current work mode</string>
+    <string name="toast_config_saved">Settings saved and applied</string>
+
+    <!-- Notifications -->
+    <string name="notif_service_channel_name">PixelVpnKit Service</string>
+    <string name="notif_service_channel_desc">Persistent status for Google VPN keepalive and LAN SOCKS5 proxy</string>
+    <string name="notif_starting">Starting SOCKS5 &amp; VPN Keepalive…</string>
+    <string name="notif_running">PixelVpnKit running</string>
+    <string name="notif_non_strict">Non-strict</string>
+    <string name="notif_pairing_channel_name">Wireless ADB Pairing</string>
+    <string name="notif_pairing_title">PixelVpnKit Wireless ADB Pairing</string>
+    <string name="notif_pairing_input_label">Enter 6-digit code (or port:code)</string>
+    <string name="notif_pairing_action">Enter Pairing Code</string>
+    <string name="notif_pairing_body">Listening for pairing port: open Wireless debugging -> Pair device with pairing code, then reply here with the 6-digit code.</string>
+    <string name="notif_pairing_in_progress">Pairing with Wireless ADB…</string>
+    <string name="notif_pairing_port_missing_title">Pairing port not found</string>
+    <string name="notif_pairing_port_missing_body">Pairing port not found via mDNS. Keep the pairing dialog open or reply with port:code (e.g. 37123:482910).</string>
+    <string name="notif_pairing_success_title">Wireless ADB Paired</string>
+    <string name="notif_pairing_return_to_app">Return to PixelVpnKit</string>
+    <string name="notif_pairing_failed_body">Pairing failed: %1$s. Please reply again with the 6-digit code.</string>
+    <string name="notif_pairing_error_title">Wireless ADB Pairing Error</string>
+
+    <string name="proxy_restore_pending">Global proxy cleanup pending. Reconnect Wi-Fi and Wireless debugging.</string>
+    <string name="proxy_conflict">The system global proxy points to another destination.</string>
+    <string name="proxy_status_unknown">Could not read the system global proxy.</string>
+    <string name="proxy_updating">Updating the system global proxy…</string>
+    <string name="proxy_start_service">Start the service before setting the system global proxy.</string>
+    <string name="invalid_socks_config">Use a free port from 1024 to 65535. With authentication, enter 1–255 bytes each for username and password.</string>
+    <string name="region_unavailable">This region is offline. Select another region.</string>
+    <string name="state_header">STATE: %1$s</string>
+    <string name="status_stopped">STATE: STOPPED</string>
+    <string name="socks_not_listening">SOCKS5 is not listening on port %1$d</string>
+</resources>

@@ -1,0 +1,144 @@
+<resources>
+    <string name="app_name">PixelVpnKit</string>
+    <string name="btn_project_homepage">项目主页</string>
+    <string name="err_project_homepage_unavailable">未找到可以打开项目主页的浏览器。</string>
+
+    <!-- 状态卡片 -->
+    <string name="btn_start_service">启动服务</string>
+    <string name="btn_stop_service">停止服务</string>
+    <string name="btn_probe_now">刷新</string>
+
+    <!-- 无线 ADB 卡片 -->
+    <string name="card_wifi_adb">无线 ADB</string>
+    <string name="hint_wifi_adb">手机重启后，请重新开启「无线调试」。</string>
+    <string name="btn_pair">配对</string>
+    <string name="btn_repair">重新配对</string>
+    <string name="btn_paired">已配对</string>
+    <string name="btn_test_connection">测试连接</string>
+    <string name="warn_not_on_wifi_adb_limited">当前不在 Wi-Fi 环境，无线 ADB 功能受限（连接 Wi-Fi 后可用）。</string>
+    <string name="err_wifi_required_for_adb">当前不在 Wi-Fi 环境，无线 ADB 功能受限</string>
+
+    <!-- VPN 保活卡片 -->
+    <string name="card_vpn_keepalive">VPN 保活</string>
+    <string name="switch_vpn_auto_reconnect">VPN 自动重连</string>
+    <string name="hint_keepalive_paused_not_on_wifi">当前不在 Wi-Fi 环境，无线 ADB 自动重连已暂停。</string>
+    <string name="switch_app_layer_probe">开启应用层探活</string>
+    <string name="btn_disconnect_vpn">挂断 VPN</string>
+    <string name="btn_reconnect_vpn">重连 VPN</string>
+
+    <!-- 前置代理卡片 -->
+    <string name="card_handshake_split">前置代理</string>
+    <string name="section_handshake_split">握手分流</string>
+    <string name="switch_system_global_proxy">设置系统全局代理</string>
+    <string name="hint_handshake_requires_adb">请先完成无线 ADB 配对，以修改系统全局代理。</string>
+    <string name="hint_handshake_not_on_wifi">请连接 Wi-Fi 后修改系统全局代理。</string>
+    <string name="hint_handshake_global_proxy_warning">开启后，系统全局 HTTP 代理指向 PixelVpnKit。关闭后，清除指向 PixelVpnKit 的系统代理。仅匹配的 VPN 握手和认证域名走前置。</string>
+    <string name="rb_handshake_builtin">内置前置</string>
+    <string name="rb_handshake_socks5">SOCKS5</string>
+    <string name="btn_refresh_regions">刷新地区</string>
+    <string name="toast_regions_updated">已获取 %1$d 个可用地区</string>
+    <string name="toast_regions_failed">获取地区列表失败：%1$s</string>
+    <string name="hint_handshake_host">远端代理地址 / IP</string>
+    <string name="hint_handshake_port">端口</string>
+    <string name="hint_handshake_user">用户名（可选）</string>
+    <string name="hint_handshake_pass">密码（可选）</string>
+    <string name="btn_save_handshake">保存分流配置</string>
+    <string name="btn_test_handshake">测试前置</string>
+    <string name="toast_handshake_need_host">请先填写远端代理地址和端口</string>
+    <string name="toast_handshake_saved">握手分流配置已保存并应用</string>
+    <string name="toast_system_global_proxy_failed">无法确认系统代理修改成功，请检查无线 ADB 后重试。</string>
+    <string name="toast_handshake_test_ok">前置连通正常</string>
+    <string name="toast_handshake_test_fail">前置测试失败：%1$s</string>
+
+    <!-- SOCKS5 卡片 -->
+    <string name="card_socks5">SOCKS5 代理配置</string>
+    <string name="hint_socks_port">SOCKS5 监听端口 (默认 10808)</string>
+    <string name="switch_strict_vpn_binding">强绑 VPN 出口防泄露</string>
+    <string name="switch_auth_enabled">开启用户名/密码认证（推荐）</string>
+    <string name="hint_username">用户名</string>
+    <string name="hint_password">密码</string>
+    <string name="btn_save_config">保存并应用配置</string>
+
+    <!-- 高级设置卡片 -->
+    <string name="card_advanced">高级设置</string>
+    <string name="switch_wake_lock">保持 CPU 唤醒锁 + 低延迟 Wi-Fi 锁</string>
+    <string name="btn_battery_opt">忽略电池优化</string>
+
+    <!-- 日志卡片 -->
+    <string name="card_logs">运行日志</string>
+    <string name="btn_clear_logs">清空</string>
+    <string name="logs_empty">(暂无日志)</string>
+
+    <!-- Toast 提示 -->
+    <string name="toast_strict_vpn_on">已开启强绑 VPN 出口防泄露</string>
+    <string name="toast_strict_vpn_off">已关闭强绑 VPN 出口防泄露</string>
+    <string name="toast_wakelock_on">已开启唤醒锁并自动保存</string>
+    <string name="toast_wakelock_off">已关闭唤醒锁并自动保存</string>
+    <string name="toast_start_service_first">请先启动服务</string>
+    <string name="toast_probe_triggered">已触发刷新</string>
+    <string name="toast_pair_notif_posted">已发出配对通知！打开「无线调试 → 使用配对码配对」后下拉通知栏回复 6 位配对码</string>
+    <string name="toast_wifi_adb_ok">无线 ADB 连接正常</string>
+    <string name="toast_wifi_adb_fail">连接失败: %1$s</string>
+    <string name="toast_keepalive_enabled">已启用 VPN 自动保活</string>
+    <string name="toast_keepalive_disabled">已禁用 VPN 自动保活</string>
+    <string name="toast_app_probe_on">已开启应用层探活</string>
+    <string name="toast_app_probe_off">已关闭应用层探活（仅监听 VPN 接口状态）</string>
+    <string name="toast_disable_keepalive_before_disconnect">请先禁用保活后再挂断 VPN</string>
+    <string name="toast_disable_keepalive_before_reconnect">请先禁用保活后再重连 VPN</string>
+    <string name="toast_disconnecting_vpn">正在挂断 VPN…</string>
+    <string name="toast_disconnected_vpn">已执行挂断 VPN</string>
+    <string name="toast_disconnect_failed">挂断失败：请检查当前工作模式状态</string>
+    <string name="toast_reconnecting_vpn">正在重连 VPN…</string>
+    <string name="toast_reconnected_vpn">已触发重连 VPN</string>
+    <string name="toast_reconnect_failed">重连失败：请检查当前工作模式状态</string>
+    <string name="toast_config_saved">配置已持久化保存并生效</string>
+
+    <!-- 通知栏 -->
+    <string name="notif_service_channel_name">PixelVpnKit 服务</string>
+    <string name="notif_service_channel_desc">Google VPN 保活与局域网 SOCKS5 常驻状态通知</string>
+    <string name="notif_starting">正在启动 SOCKS5 与 VPN 保活…</string>
+    <string name="notif_running">PixelVpnKit 运行中</string>
+    <string name="notif_non_strict">非强绑</string>
+    <string name="notif_pairing_channel_name">无线 ADB 配对</string>
+    <string name="notif_pairing_title">PixelVpnKit 无线 ADB 配对</string>
+    <string name="notif_pairing_input_label">输入 6 位配对码 (或 端口:配对码)</string>
+    <string name="notif_pairing_action">输入配对码</string>
+    <string name="notif_pairing_body">已自动监听配对端口：打开「无线调试 → 使用配对码配对设备」后，在此通知直接回复 6 位配对码即可</string>
+    <string name="notif_pairing_in_progress">正在配对无线 ADB…</string>
+    <string name="notif_pairing_port_missing_title">配对端口未发现</string>
+    <string name="notif_pairing_port_missing_body">未通过 mDNS 发现配对端口，请保持「配对码弹窗」打开，或回复「端口:配对码」（如 37123:482910）</string>
+    <string name="notif_pairing_success_title">无线 ADB 配对成功</string>
+    <string name="notif_pairing_return_to_app">返回 PixelVpnKit</string>
+    <string name="notif_pairing_failed_body">配对失败：%1$s，请重新回复 6 位配对码</string>
+    <string name="notif_pairing_error_title">无线 ADB 配对异常</string>
+
+    <string name="proxy_restore_pending">全局代理待清理，请连接 Wi-Fi 并开启无线调试。</string>
+    <string name="proxy_conflict">当前系统全局代理指向其他地址。</string>
+    <string name="proxy_status_unknown">无法读取系统全局代理。</string>
+    <string name="proxy_updating">正在修改系统全局代理…</string>
+    <string name="proxy_start_service">请先启动服务，再设置系统全局代理。</string>
+    <string name="invalid_socks_config">请使用 1024 至 65535 的空闲端口。启用认证时，用户名和密码各需 1 至 255 字节。</string>
+    <string name="region_unavailable">所选地区已离线，请选择其他地区。</string>
+    <string name="state_header">状态：%1$s</string>
+    <string name="status_stopped">状态：STOPPED</string>
+    <string name="socks_not_listening">SOCKS5 未能监听端口 %1$d</string>
+    <string name="status_waiting_start">等待启动…</string>
+    <string name="status_line_socks5">SOCKS5 ：%1$s</string>
+    <string name="status_line_vpn">VPN    ：接口=%1$s 地址=%2$s</string>
+    <string name="status_line_exit">出口   ：%1$s (%2$s/%3$s)</string>
+    <string name="status_tcp_latency">TCP 延迟=%1$dms</string>
+    <string name="status_line_mode">ADB    ：%1$s | 恢复次数=%2$d</string>
+    <string name="status_line_handshake">HTTP   ：握手=%1$d TCP=%2$d</string>
+    <string name="status_line_sessions">会话   ：TCP=%1$d UDP=%2$d 总计=%3$d 拒绝=%4$d</string>
+    <string name="status_line_battery">电池   ：%1$d%% | %2$.1f°C | %3$s</string>
+    <string name="battery_power_connected">电源已连接</string>
+    <string name="battery_charging">充电中</string>
+    <string name="battery_not_charging">未充电</string>
+    <string name="status_line_error">错误   ：%1$s</string>
+    <string name="wifi_adb_connected">已连接</string>
+    <string name="wifi_adb_unpaired">未配对</string>
+    <string name="wifi_adb_unpaired_hint">未配对（请开启无线调试）</string>
+    <string name="wifi_adb_paired">已配对</string>
+    <string name="wifi_adb_paired_hint">已配对（请开启无线调试）</string>
+    <string name="wifi_adb_not_on_wifi">未连接 Wi-Fi（功能受限）</string>
+</resources>
